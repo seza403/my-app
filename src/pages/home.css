@@ -1,0 +1,692 @@
+/* --------------------------------------------------- */
+/* Base Reset & Typography */
+/* --------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* Google Fonts Example (Optional) */
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+  
+  body,
+  html {
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+    background-color: #f3f7fb;
+    color: #333;
+  }
+  
+  /* --------------------------------------------------- */
+  /* Animations */
+  /* --------------------------------------------------- */
+
+  @keyframes fadeInUpFooter {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+  
+  /* --------------------------------------------------- */
+  /* Home Container */
+  /* --------------------------------------------------- */
+  .home-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    animation: fadeIn 0.8s ease-in-out;
+    justify-content: space-between; /* Distributes extra space between header/main and footer */
+  }
+  
+  /* --------------------------------------------------- */
+  /* Navbar */
+  /* --------------------------------------------------- */
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* New gradient: deeper professional blues */
+    background: linear-gradient(120deg, #135985, #1d66a5);
+    padding: 1.2rem 3rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    animation: fadeDown 0.8s ease-in-out;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+  }
+  
+  /* Nav Links */
+  .nav-links {
+    display: flex;
+    gap: 2.1rem;
+  }
+  
+  .nav-links a {
+    position: relative;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+  }
+  
+  .nav-links a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background-color: #fff;
+    transition: width 0.3s;
+  }
+  
+  .nav-links a:hover {
+    color: #f0f0f0;
+  }
+  
+  .nav-links a:hover::before {
+    width: 100%;
+  }
+  
+  /* Book Consultation Button (Navbar) */
+  .consult-btn {
+    background-color: #fff;
+    color: #1e88e5;
+    border: none;
+    border-radius: 50px;
+    padding: 0.8rem 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    font-size: 1rem;
+  }
+  
+  .consult-btn:hover {
+    background-color: #e3f2fd;
+    transform: scale(1.05);
+  }
+  
+  /* --------------------------------------------------- */
+  /* Hero Section */
+  /* --------------------------------------------------- */
+  .hero-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    flex: 1;
+    background: url("plcholderimg.jpg") center/cover no-repeat;
+    animation: fadeInUp 1s ease-in-out;
+  }
+  
+  .hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0; 
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+  }
+  
+  /* Subtle bottom fade-out */
+  .hero-section::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 15%;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0%,
+      #ffffff 100%
+    );
+    z-index: 2;
+  }
+  
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 650px;
+    text-align: center;
+    color: #fff;
+    animation: fadeInUp 1.2s ease-in-out;
+    animation-fill-mode: forwards;
+  }
+  
+  .hero-content h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  }
+  
+  .hero-content p {
+    font-size: 1.15rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+  
+  /* Hero CTA Button */
+  .hero-cta {
+    background-color: #ffca28; /* bright golden color for CTA */
+    color: #333;
+    border: none;
+    border-radius: 50px;
+    padding: 0.9rem 1.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+  }
+  
+  .hero-cta:hover {
+    background-color: #ffe082;
+    transform: translateY(-3px);
+  }
+  
+  /* --------------------------------------------------- */
+  /* Main Content */
+  /* --------------------------------------------------- */
+  .main-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 3rem 2rem;
+    /* Subtle gradient background */
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+    animation: fadeInUp 0.8s ease-in-out 0.4s;
+    animation-fill-mode: forwards;
+  }
+  
+  /* Card / Bubble Common Styling */
+  .card-bubble {
+    flex: 1 1 400px;
+    max-width: 600px;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    text-align: left;
+    animation: fadeInUp 1s ease-in-out;
+  }
+  
+  /* Left Card: Why Choose MediCare? */
+  .why-choose h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: #045b76;
+    font-weight: 600;
+  }
+  
+  .why-choose p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Right Bubble: Are You Eligible? */
+  .eligibility-bubble {
+    background-color: #4caf50; /* calmer, professional green */
+    color: #fff;
+  }
+  
+  .eligibility-bubble h3 {
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+  
+  .eligibility-bubble p {
+    margin-bottom: 1rem;
+  }
+  
+  /* Eligibility button */
+  .eligibility-btn {
+    background-color: #fff;
+    color: #4caf50;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    padding: 0.8rem 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    margin-top: 1rem;
+  }
+  
+  .eligibility-btn:hover {
+    background-color: #c8e6cb;
+    transform: scale(1.05);
+  }
+
+  /* --- Eligibility Section Background --- */
+.eligibility-section {
+  padding: 4rem 2rem;
+  min-height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e0f7fa; /* A light, calming blue background */
+}
+
+/* --- Eligibility Header Box Styling --- */
+.eligibility-header {
+  background: #ffffff;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.eligibility-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: #333;
+}
+
+/* --- Eligibility Section (Colored Background) --- */
+.eligibility-section {
+  flex: 1; /* Ensures the section fills available space */
+  padding: 4rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e0f7fa; /* Light calming blue background */
+}
+
+/* --- Updated Eligibility Content Box (White) --- */
+.eligibility-content {
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  background: linear-gradient(135deg, #ffffff, #f0f4f8);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+/* Question Styling */
+.eligibility-question {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+/* Error Message Styling */
+.error-message {
+  color: #e53935;
+  margin-bottom: 1rem;
+}
+
+/* --- Button Container --- */
+.eligibility-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* --- Button Styles --- */
+.eligibility-btn {
+  padding: 0.8rem 1.6rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+/* "Yes" Button Styling */
+.eligibility-btn.yes {
+  background-color: #4caf50;
+  color: #fff;
+  border: none;
+}
+
+.eligibility-btn.yes:hover {
+  background-color: #43a047;
+  transform: scale(1.05);
+}
+
+/* "No" Button Styling */
+.eligibility-btn.no {
+  background-color: transparent;
+  color: #4caf50;
+  border: 2px solid #4caf50;
+}
+
+.eligibility-btn.no:hover {
+  background-color: #e8f5e9;
+  transform: scale(1.05);
+}
+
+/* --- Fade In/Out Animations --- */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.fade-out {
+  animation: fadeOut 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+
+/* --- Updated Eligibility Content Box --- */
+.eligibility-content {
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  background: linear-gradient(135deg, #ffffff, #f0f4f8);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+/* Title and Question Styling */
+.eligibility-content h1 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 1.2rem;
+}
+
+.eligibility-question {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+/* Error Message Styling */
+.error-message {
+  color: #e53935;
+  margin-bottom: 1rem;
+}
+
+/* --- Button Container --- */
+.eligibility-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* --- Button Styles --- */
+.eligibility-btn {
+  padding: 0.8rem 1.6rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+/* "Yes" Button Styling */
+.eligibility-btn.yes {
+  background-color: #4caf50;
+  color: #fff;
+  border: none;
+}
+
+.eligibility-btn.yes:hover {
+  background-color: #43a047;
+  transform: scale(1.05);
+}
+
+/* "No" Button Styling */
+.eligibility-btn.no {
+  background-color: transparent;
+  color: #4caf50;
+  border: 2px solid #4caf50;
+}
+
+.eligibility-btn.no:hover {
+  background-color: #e8f5e9;
+  transform: scale(1.05);
+}
+
+/* --- Fade In/Out Animations --- */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.fade-out {
+  animation: fadeOut 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+  
+  /* --------------------------------------------------- */
+  /* Footer */
+  /* --------------------------------------------------- */
+/* --------------------------------------------------- */
+/* Footer */
+/* --------------------------------------------------- */
+.footer {
+  background: linear-gradient(120deg, #135985, #1d66a5);
+  color: #fff;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 250px;
+  margin: 20px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.contact-item:hover {
+  transform: scale(1.05);
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 0;
+  margin-top: 15px;
+}
+
+.footer-nav a {
+  color: #fff;
+  font-size: 1.5rem;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.footer-nav a:hover {
+  transform: scale(1.2);
+  color: #ffca28;
+}
+
+.opening-hours {
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.company-name {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 800px) {
+  .footer-container {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+  }
+
+  .footer-section {
+      margin-bottom: 20px;
+  }
+}
+
+
+    .footer-section:first-child {
+        text-align: left; /* Align text to the left for the first section */
+        margin-left: 10px; /* Optional: Add some margin for spacing */
+    }
+
+    .footer-section {
+        margin: 10px 0;
+    }
+
+    .footer-section:last-child {
+        text-align: right; /* Align text to the right for the last section */
+        margin-right: 10px; /* Optional: Add some margin for spacing */
+    }
+
+    .footer-nav {
+        justify-content: center; /* Center the navigation links */
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .company-name {
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .opening-hours {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    .contact-item {
+        margin-bottom: 30px;
+    }
+
+@media (max-width: 380px) {
+    .company-name span {
+        font-size: 1.5rem; 
+    }
+}
