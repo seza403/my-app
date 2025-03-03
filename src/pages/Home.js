@@ -29,7 +29,7 @@ function HomePage() {
       {/* Hero Section */}
       <section className="hero-section">
         <div className="hero-content">
-          <h1>Welcome to Placeholder Name</h1>
+          <h1>Welcome to Green Clinic</h1>
           <p>
             PLACEHOLDER:: We prioritize your health and well-being. Our team of experienced
             medical professionals is here to offer top-notch care and guidance
