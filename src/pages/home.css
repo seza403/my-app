@@ -92,78 +92,94 @@
   /* --------------------------------------------------- */
   /* Navbar */
   /* --------------------------------------------------- */
+/* ----- Improved Navbar Styling ----- */
+
+.navbar {
+  background: linear-gradient(135deg, #ffffff, #e8f4fc);
+  padding: 1rem 4rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0c3c5e;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #0c3c5e;
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 1rem;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #125d98;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 3px;
+  background-color: #125d98;
+  transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.consult-btn {
+  background: linear-gradient(135deg, #125d98, #0c3c5e);
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+}
+
+.consult-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(18,93,152,0.3);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 800px) {
   .navbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    /* New gradient: deeper professional blues */
-    background: linear-gradient(120deg, #135985, #1d66a5);
-    padding: 1.2rem 3rem;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    animation: fadeDown 0.8s ease-in-out;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+    flex-direction: column;
+    padding: 1rem;
   }
-  
-  .logo {
-    font-size: 1.8rem;
-    font-weight: 600;
-    color: #fff;
-    cursor: pointer;
-  }
-  
-  /* Nav Links */
+
   .nav-links {
-    display: flex;
-    gap: 2.1rem;
+    margin-top: 1rem;
+    gap: 1rem;
   }
-  
-  .nav-links a {
-    position: relative;
-    text-decoration: none;
-    color: #fff;
-    font-weight: 500;
-    font-size: 1.2rem;
-    transition: color 0.3s;
-  }
-  
-  .nav-links a::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -2px;
-    width: 0;
-    height: 2px;
-    background-color: #fff;
-    transition: width 0.3s;
-  }
-  
-  .nav-links a:hover {
-    color: #f0f0f0;
-  }
-  
-  .nav-links a:hover::before {
-    width: 100%;
-  }
-  
-  /* Book Consultation Button (Navbar) */
+
   .consult-btn {
-    background-color: #fff;
-    color: #1e88e5;
-    border: none;
-    border-radius: 50px;
-    padding: 0.8rem 1.6rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.3s, transform 0.3s;
-    font-size: 1rem;
+    margin-top: 1rem;
   }
-  
-  .consult-btn:hover {
-    background-color: #e3f2fd;
-    transform: scale(1.05);
-  }
+}
+
   
   /* --------------------------------------------------- */
   /* Hero Section */
@@ -419,6 +435,14 @@
   border: 2px solid #4caf50;
 }
 
+.eligibility-btn.home {
+  background-color: transparent;
+  color: #4caf50;
+  border: 2px solid #4caf50;
+  margin-top: 20px;
+  display: inline-block !important;
+}
+
 .eligibility-btn.no:hover {
   background-color: #e8f5e9;
   transform: scale(1.05);
@@ -561,132 +585,106 @@
 }
 
   
-  /* --------------------------------------------------- */
-  /* Footer */
-  /* --------------------------------------------------- */
 /* --------------------------------------------------- */
 /* Footer */
 /* --------------------------------------------------- */
+/* --- Improved Footer Styles --- */
+
 .footer {
-  background: linear-gradient(120deg, #135985, #1d66a5);
-  color: #fff;
-  padding: 5px;
+  background: linear-gradient(135deg, #125d98, #0c3c5e);
+  color: #ffffff;
+  padding: 0.1rem 2rem;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
 }
 
 .footer-container {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
   max-width: 1200px;
   width: 100%;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 1.5rem 0;
 }
 
 .footer-section {
-  flex: 1;
-  min-width: 250px;
-  margin: 20px;
+  flex: 1 1 250px;
+  margin: 1rem;
+  text-align: center;
 }
 
-.contact-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-size: 1.1rem;
-  transition: transform 0.3s ease;
-}
-
-.contact-item:hover {
-  transform: scale(1.05);
+.company-name {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
 }
 
 .footer-nav {
+  margin-top: 1rem;
   display: flex;
   justify-content: center;
-  gap: 20px;
-  padding: 0;
-  margin-top: 15px;
+  gap: 1rem;
 }
 
 .footer-nav a {
-  color: #fff;
-  font-size: 1.5rem;
-  transition: transform 0.3s ease, color 0.3s ease;
+  color: #ffffff;
+  font-size: 1.6rem;
+  transition: color 0.3s, transform 0.3s;
 }
 
 .footer-nav a:hover {
-  transform: scale(1.2);
+  transform: translateY(-5px);
+  color: #ffca28;
+}
+
+.contact-item {
+  margin: 0.7rem 0;
+  font-size: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.contact-item:hover {
+  transform: translateY(-5px);
   color: #ffca28;
 }
 
 .opening-hours {
-  font-size: 1.1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  font-size: 1rem;
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.2);
+  transition: background-color 0.3s;
 }
 
-.company-name {
-  font-size: 1.8rem;
-  font-weight: bold;
-  margin-top: 10px;
+.opening-hours:hover {
+  background-color: rgba(255, 255, 255, 0.3);
 }
 
 /* Responsive Adjustments */
-@media (max-width: 800px) {
-  .footer-container {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-  }
-
+@media (max-width: 768px) {
   .footer-section {
-      margin-bottom: 20px;
+    flex-basis: 100%;
+    margin: 1rem 0;
   }
 }
 
 
-    .footer-section:first-child {
-        text-align: left; /* Align text to the left for the first section */
-        margin-left: 10px; /* Optional: Add some margin for spacing */
-    }
+.eligibility-content input {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+}
 
-    .footer-section {
-        margin: 10px 0;
-    }
-
-    .footer-section:last-child {
-        text-align: right; /* Align text to the right for the last section */
-        margin-right: 10px; /* Optional: Add some margin for spacing */
-    }
-
-    .footer-nav {
-        justify-content: center; /* Center the navigation links */
-        gap: 15px;
-        margin-top: 20px;
-    }
-
-    .company-name {
-        margin-top: 10px;
-        margin-bottom: 20px;
-    }
-
-    .opening-hours {
-        margin-top: 20px;
-        margin-bottom: 20px;
-    }
-
-    .contact-item {
-        margin-bottom: 30px;
-    }
-
-@media (max-width: 380px) {
-    .company-name span {
-        font-size: 1.5rem; 
-    }
+.eligibility-content button {
+  margin-top: 1rem;
+  width: 100%;
 }

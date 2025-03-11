@@ -45,18 +45,16 @@ function HomePage() {
 
       {/* Footer */}
     {/* Footer */}
-<footer className="footer">
+    <footer className="footer">
   <div className="footer-container">
-    {/* Contact Information */}
     <div className="footer-section">
       <div className="contact-item"><FaPhone /> +61 000 000 000</div>
       <div className="contact-item"><MdEmail /> info@placeholder.com.au</div>
       <div className="contact-item"><FaLocationDot /> Melbourne, Australia</div>
     </div>
 
-    {/* Company Branding */}
     <div className="footer-section">
-        <div className="company-name">Placeholder Name</div>
+      <div className="company-name">Green Clinic</div>
       <div className="footer-nav">
         <a href="https://facebook.com"><FaFacebook /></a>
         <a href="https://twitter.com"><FaXTwitter /></a>
@@ -64,12 +62,12 @@ function HomePage() {
       </div>
     </div>
 
-    {/* Opening Hours */}
     <div className="footer-section">
       <div className="opening-hours"><FaClock /> Mon - Sun: 8:00 AM - 5:30 PM</div>
     </div>
   </div>
 </footer>
+
 
     </div>
   );

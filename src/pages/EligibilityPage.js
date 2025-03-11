@@ -28,22 +28,26 @@ function EligibilityPage() {
   const navigate = useNavigate();
 
   const handleAnswer = (answer) => {
+    setError("");
     if (answer === "yes") {
-      setError("");
-      setAnimating(true);
-      // Wait for the fade-out animation before proceeding
-      setTimeout(() => {
-        if (currentIndex < questions.length - 1) {
+      if (currentIndex < questions.length - 1) {
+        setAnimating(true);
+        setTimeout(() => {
           setCurrentIndex(currentIndex + 1);
-        } else {
-          navigate("/eligible-success");
-        }
-        setAnimating(false);
-      }, 500); // Duration matches the CSS animation duration
+          setAnimating(false);
+        }, 500);
+      } else {
+        // All questions answered with yes
+        navigate("/eligible-success");
+      }
     } else {
       setError("You must answer 'Yes' to proceed.");
     }
   };
+  
+  
+  
+  
 
   return (
     <div className="home-container">
