@@ -3,39 +3,66 @@ import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
 
 function CreateAccountPage() {
-  const [formData, setFormData] = useState({ name: "", email: "", password: "" });
   const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+  });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
       const res = await axios.post("http://localhost:5000/api/auth", formData);
-      console.log(res.data);
-      navigate("/"); // Redirect after success
+      console.log("Account created:", res.data);
+      navigate("/");
     } catch (err) {
-      console.error(err.response.data);
-      alert(err.response.data.msg);
+      if (err.response) {
+        console.error("Backend Error:", err.response.data);
+        alert(err.response.data.msg || "Error creating account");
+      } else {
+        console.error("Network Error:", err);
+        alert("Could not connect to server. Check if backend is running.");
+      }
     }
   };
 
   return (
-    <div className="create-account-section">
-      <div className="create-account-content">
-        <h1>Create Account</h1>
+    <div className="eligibility-section">
+      <div className="eligibility-content fade-in">
+        <h1>Create Your Account</h1>
+        <p className="eligibility-question">
+          Fill in your details to create your account.
+        </p>
         <form onSubmit={handleSubmit}>
-          <input type="text" placeholder="Full Name" required 
-            onChange={(e) => setFormData({ ...formData, name: e.target.value })}/>
-          <input type="email" placeholder="Email" required 
-            onChange={(e) => setFormData({ ...formData, email: e.target.value })}/>
-          <input type="password" placeholder="Password" required
-            onChange={(e) => setFormData({ ...formData, password: e.target.value })}/>
-          <button type="submit">Create Account</button>
+          <input
+            type="text"
+            placeholder="Full Name"
+            required
+            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            required
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            required
+            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+          />
+          <button className="eligibility-btn yes" type="submit">
+            Create Account
+          </button>
         </form>
-        <Link to="/">Go Back Home</Link>
+        <Link className="eligibility-btn home" to="/">Go Back Home</Link>
       </div>
     </div>
   );
 }
 
 export default CreateAccountPage;
+
