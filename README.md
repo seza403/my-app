@@ -37,7 +37,7 @@ Responsive design, looks great on mobile and desktop.
 
 This project includes a fully functional backend built to handle user authentication, data storage, and API management.
 
-# 🛠 Technologies Used in Backend
+### 🛠 Technologies Used in Backend
 
 Node.js - JavaScript runtime for backend processing.
 
@@ -55,7 +55,7 @@ Bcrypt.js - Password hashing for security.
 
 Cors Middleware - Allows secure cross-origin requests.
 
-# 🔗 Backend Features
+### 🔗 Backend Features
 
 User Authentication (Sign-up, Login, JWT-based sessions).
 
@@ -66,3 +66,31 @@ Secure API with CORS protection & access controls.
 Optimized MongoDB queries for fast data retrieval.
 
 Logging & Error Handling with Winston Logger.
+
+## File Structure
+
+/project-root
+│── backend/
+│   ├── config/
+│   │   ├── db.js  # Database connection
+│   ├── controllers/
+│   │   ├── userController.js  # User authentication & management
+│   ├── middleware/
+│   │   ├── authMiddleware.js  # JWT authentication & role-based access
+│   ├── models/
+│   │   ├── User.js  # Mongoose User schema
+│   ├── routes/
+│   │   ├── userRoutes.js  # User-related API routes
+│   ├── server.js  # Express.js server
+│
+│── frontend/
+│   ├── pages/
+│   │   ├── Home/
+│   │   │   ├── Home.js  # Main homepage component
+│   │   │   ├── Home.css  # Styling for homepage
+│   ├── components/
+│   │   ├── Navbar.js  # Navigation bar component
+│   │   ├── Footer.js  # Footer component
+│── public/
+│── package.json  # Project dependencies
+│── README.md  # Documentation
