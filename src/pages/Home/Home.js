@@ -1,12 +1,8 @@
 import React, { useState } from "react";
 import "./home.css";
 import { TiHome } from "react-icons/ti";
-import { FaFacebook, FaInstagram, FaPhone, FaClock } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
-import { MdEmail } from "react-icons/md";
-import { FaLocationDot } from "react-icons/fa6";
 import { Link } from "react-router-dom";
-import { GiHamburgerMenu } from "react-icons/gi";
+import { FaFacebook, FaInstagram, FaSnapchat, FaTwitter , FaClock, FaMapMarkerAlt, FaEnvelope } from "react-icons/fa";
 
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -45,26 +41,39 @@ function HomePage() {
 
       {/* Footer */}
     {/* Footer */}
-    <footer className="footer">
+
+<footer className="footer">
   <div className="footer-container">
-    <div className="footer-section">
-      <div className="contact-item"><FaPhone /> +61 000 000 000</div>
-      <div className="contact-item"><MdEmail /> info@placeholder.com.au</div>
-      <div className="contact-item"><FaLocationDot /> Melbourne, Australia</div>
+    {/* Social Media Icons */}
+    <div className="social-icons">
+      <a href="https://instagram.com"><FaInstagram /></a>
+      <a href="https://snapchat.com"><FaSnapchat /></a>
+      <a href="https://twitter.com"><FaTwitter /></a>
+      <a href="https://facebook.com"><FaFacebook /></a>
     </div>
 
-    <div className="footer-section">
-      <div className="company-name">Green Clinic</div>
-      <div className="footer-nav">
-        <a href="https://facebook.com"><FaFacebook /></a>
-        <a href="https://twitter.com"><FaXTwitter /></a>
-        <a href="https://instagram.com"><FaInstagram /></a>
+    {/* Navigation Links */}
+    <div className="footer-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#terms">Terms</a>
+      <a href="#privacy">Privacy Policy</a>
+    </div>
+
+    {/* New Section: Contact Details */}
+    <div className="footer-contact">
+      <div className="contact-item">
+        <FaClock /> Mon - Sun: 8:00 AM - 5:30 PM
+      </div>
+      <div className="contact-item">
+        <FaMapMarkerAlt /> Melbourne, Australia
+      </div>
+      <div className="contact-item">
+        <FaEnvelope /> info@futurecoders.com
       </div>
     </div>
 
-    <div className="footer-section">
-      <div className="opening-hours"><FaClock /> Mon - Sun: 8:00 AM - 5:30 PM</div>
-    </div>
   </div>
 </footer>
 
