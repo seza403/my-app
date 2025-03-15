@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
-import "./home.css"; // Using the same CSS as CreateAccountPage
+import "./LoginPage.css";
 
 function LoginPage() {
   const navigate = useNavigate();
@@ -27,10 +27,13 @@ function LoginPage() {
   };
 
   return (
-    <div className="eligibility-section">
-      <div className="eligibility-content fade-in">
+    <div className="login-section">
+      <div className="login-content fade-in">
         <h1>Welcome Back</h1>
-        <p className="eligibility-question">Enter your credentials to access your account.</p>
+        <p className="login-subtitle">
+          Enter your credentials to access your account.
+        </p>
+
         <form onSubmit={handleSubmit}>
           <input
             type="email"
@@ -44,14 +47,18 @@ function LoginPage() {
             required
             onChange={(e) => setFormData({ ...formData, password: e.target.value })}
           />
-          <button className="eligibility-btn yes" type="submit">
+          <button className="login-btn login-submit" type="submit">
             Login
           </button>
         </form>
+
         <p className="register-link">
           Don't have an account? <Link to="/create-account">Sign Up</Link>
         </p>
-        <Link className="eligibility-btn home" to="/">Go Back Home</Link>
+
+        <Link className="login-btn login-home" to="/">
+          Go Back Home
+        </Link>
       </div>
     </div>
   );

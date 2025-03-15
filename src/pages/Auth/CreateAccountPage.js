@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
+import "./CreateAccountPage.css";
 
 function CreateAccountPage() {
   const navigate = useNavigate();
@@ -12,7 +13,6 @@ function CreateAccountPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     try {
       const res = await axios.post("http://localhost:5000/api/auth", formData);
       console.log("Account created:", res.data);
@@ -29,12 +29,13 @@ function CreateAccountPage() {
   };
 
   return (
-    <div className="eligibility-section">
-      <div className="eligibility-content fade-in">
+    <div className="eligibility-section-create">
+      <div className="eligibility-content-create fade-in">
         <h1>Create Your Account</h1>
-        <p className="eligibility-question">
+        <p className="eligibility-question-create">
           Fill in your details to create your account.
         </p>
+
         <form onSubmit={handleSubmit}>
           <input
             type="text"
@@ -54,15 +55,17 @@ function CreateAccountPage() {
             required
             onChange={(e) => setFormData({ ...formData, password: e.target.value })}
           />
-          <button className="eligibility-btn yes" type="submit">
+          <button className="eligibility-btn yes-create" type="submit">
             Create Account
           </button>
         </form>
-        <Link className="eligibility-btn home" to="/">Go Back Home</Link>
+
+        <Link className="eligibility-btn home-create" to="/">
+          Go Back Home
+        </Link>
       </div>
     </div>
   );
 }
 
 export default CreateAccountPage;
-

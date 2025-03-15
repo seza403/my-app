@@ -10,7 +10,7 @@ import { MdEmail } from "react-icons/md";
 import { FaLocationDot } from "react-icons/fa6";
 
 // Import the shared CSS file
-import "./home.css";
+import "./EligibilityPage.css";
 
 function EligibilityPage() {
   const questions = [
