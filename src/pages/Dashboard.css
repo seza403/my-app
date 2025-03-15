@@ -1,0 +1,121 @@
+/* --- Full Page Dashboard Layout --- */
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+    background: linear-gradient(135deg, #e8f4fc, #ffffff);
+    font-family: "Montserrat", sans-serif;
+  }
+  
+  /* --- Sidebar --- */
+  .dashboard-sidebar {
+    width: 280px; /* Bigger sidebar */
+    background: linear-gradient(135deg, #0c3c5e, #125d98);
+    color: white;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .dashboard-sidebar h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #ffca28;
+  }
+  
+  /* Sidebar Buttons */
+  .dashboard-sidebar nav {
+    width: 100%;
+  }
+  
+  .dashboard-sidebar button {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.15);
+    font-size: 1.1rem;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: background 0.3s ease-in-out, transform 0.2s;
+    font-weight: 600;
+  }
+  
+  .dashboard-sidebar button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+  }
+  
+  .dashboard-sidebar button.active {
+    background: #ffca28;
+    color: #0c3c5e;
+  }
+  
+  /* --- Main Content --- */
+  .dashboard-main {
+    flex: 1;
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: white;
+    box-shadow: -3px 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Page Title */
+  .dashboard-main h1 {
+    font-size: 2.6rem;
+    margin-bottom: 1.5rem;
+    color: #0c3c5e;
+    text-transform: capitalize;
+  }
+  
+  /* Dynamic Content Box */
+  .dashboard-content {
+    background: #f9f9f9;
+    padding: 3rem;
+    border-radius: 15px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+    font-size: 1.3rem;
+    color: #333;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  /* --- Animation Effects --- */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* --- Responsive Design --- */
+  @media (max-width: 900px) {
+    .dashboard-container {
+      flex-direction: column;
+    }
+  
+    .dashboard-sidebar {
+      width: 100%;
+      padding: 1.5rem;
+      text-align: center;
+    }
+  
+    .dashboard-sidebar button {
+      width: 100%;
+      text-align: center;
+    }
+  
+    .dashboard-main {
+      padding: 2rem;
+      text-align: center;
+    }
+  }
+  

@@ -688,3 +688,19 @@
   margin-top: 1rem;
   width: 100%;
 }
+
+/* Login/Register Link Styling */
+.register-link {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.register-link a {
+  color: #4caf50;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
