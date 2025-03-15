@@ -3,7 +3,6 @@
 ## Overview
 
 This project is a full-stack web application designed for a clinic, with an aesthetic UI and responsive navigation. Some front-end features include:
-Features
 
 
 ### 🌟 Modern Navbar
@@ -44,6 +43,8 @@ This project includes a fully functional backend built to handle user authentica
 
 ### 🛠 Technologies Used in Backend
 
+React.js - Javascript view-creation and management library
+
 Node.js - JavaScript runtime for backend processing.
 
 Express.js - Lightweight framework for handling API requests and routes.
@@ -51,8 +52,6 @@ Express.js - Lightweight framework for handling API requests and routes.
 MongoDB - NoSQL database for storing user data.
 
 Mongoose - ORM for MongoDB, simplifying schema definitions.
-
-AWS S3 - Cloud storage for images and user uploads.
 
 JWT (JSON Web Tokens) - Secure authentication method.
 
@@ -69,7 +68,7 @@ REST API Endpoints for data retrieval & updates.
 
 Secure API with CORS protection & access controls.
 
-Optimized MongoDB queries for fast data retrieval.
+Optimised MongoDB queries for fast data retrieval.
 
 Logging & Error Handling with Winston Logger.
 
