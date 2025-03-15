@@ -5,6 +5,7 @@
 This project is a full-stack web application designed for a clinic, with an aesthetic UI and responsive navigation. Some front-end features include:
 Features
 
+
 ### 🌟 Modern Navbar
 
 Sticky navigation bar with a sleek aesthetic.
@@ -15,6 +16,7 @@ Hover animations for smooth interactions
 
 Call-to-action button (Book Consultation) for user bookings.
 
+
 ### 🏆 Hero Section
 
 Full-width background image with a dark overlay.
@@ -22,6 +24,7 @@ Full-width background image with a dark overlay.
 Bold heading & subtext for clear messaging.
 
 CTA button guiding users to the eligibility page.
+
 
 ### ⚡ Footer
 
@@ -33,9 +36,11 @@ Contact information (Email, Phone, Location, and Opening Hours).
 
 Responsive design, looks great on mobile and desktop.
 
+
 ## Backend Technologies & Features 🖥️
 
 This project includes a fully functional backend built to handle user authentication, data storage, and API management.
+
 
 ### 🛠 Technologies Used in Backend
 
@@ -55,6 +60,7 @@ Bcrypt.js - Password hashing for security.
 
 Cors Middleware - Allows secure cross-origin requests.
 
+
 ### 🔗 Backend Features
 
 User Authentication (Sign-up, Login, JWT-based sessions).
@@ -67,6 +73,12 @@ Optimized MongoDB queries for fast data retrieval.
 
 Logging & Error Handling with Winston Logger.
 
+
 ## File Structure
 
 ![alt text](struct.png)
+
+
+## Contributors
+
+👤 Abdurrahiym Bugday - Developer & Designer
