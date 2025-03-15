@@ -69,28 +69,4 @@ Logging & Error Handling with Winston Logger.
 
 ## File Structure
 
-/project-root
-│── backend/
-│   ├── config/
-│   │   ├── db.js  # Database connection
-│   ├── controllers/
-│   │   ├── userController.js  # User authentication & management
-│   ├── middleware/
-│   │   ├── authMiddleware.js  # JWT authentication & role-based access
-│   ├── models/
-│   │   ├── User.js  # Mongoose User schema
-│   ├── routes/
-│   │   ├── userRoutes.js  # User-related API routes
-│   ├── server.js  # Express.js server
-│
-│── frontend/
-│   ├── pages/
-│   │   ├── Home/
-│   │   │   ├── Home.js  # Main homepage component
-│   │   │   ├── Home.css  # Styling for homepage
-│   ├── components/
-│   │   ├── Navbar.js  # Navigation bar component
-│   │   ├── Footer.js  # Footer component
-│── public/
-│── package.json  # Project dependencies
-│── README.md  # Documentation
+![alt text](struct.png)
