@@ -1,87 +1,176 @@
-/* EligibilityPage.css */
-  
-  /* Eligibility Header */
-  .eligibility-header {
-    background: #ffffff;
-    padding: 1.5rem 2rem;
-    text-align: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  }
-  .eligibility-header h1 {
-    font-size: 2rem;
-    color: #333;
-  }
-  
-  /* Eligibility Section & Content (same as in CreateAccountPage.css) */
-  .eligibility-section {
-    padding: 4rem 2rem;
-    min-height: 60vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #e0f7fa;
-  }
-  .eligibility-content {
-    max-width: 600px;
-    width: 100%;
-    text-align: center;
-    background: linear-gradient(135deg, #ffffff, #f0f4f8);
-    padding: 2.5rem;
-    border-radius: 16px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  }
-  .eligibility-question {
-    font-size: 1.2rem;
-    color: #555;
-    margin-bottom: 1.5rem;
-    line-height: 1.5;
-  }
-  .error-message {
-    color: #e53935;
-    margin-bottom: 1rem;
-  }
-  .eligibility-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-  }
-  .eligibility-btn {
-    padding: 0.8rem 1.6rem;
-    border-radius: 50px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.3s, transform 0.3s;
-  }
-  .eligibility-btn.yes {
-    background-color: #4caf50;
-    color: #fff;
-    border: none;
-  }
-  .eligibility-btn.yes:hover {
-    background-color: #43a047;
-    transform: scale(1.05);
-  }
-  .eligibility-btn.no {
-    background-color: transparent;
-    color: #4caf50;
-    border: 2px solid #4caf50;
-  }
-  .eligibility-btn.no:hover {
-    background-color: #e8f5e9;
-    transform: scale(1.05);
-  }
-  .eligibility-btn.home {
-    background-color: transparent;
-    color: #4caf50;
-    border: 2px solid #4caf50;
-    margin-top: 20px;
-    display: inline-block;
-  }
-  .fade-in {
-    animation: fadeIn 0.5s ease-in-out;
-  }
-  .fade-out {
-    animation: fadeOut 0.5s ease-in-out;
-  }
-  
+/* Global font & background */
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background-color: #f7faff;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navigation Bar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #ddd;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.navbar .logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #007BFF;
+}
+.nav-links a {
+  margin: 0 1rem;
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+}
+.nav-links a:hover {
+  color: #007BFF;
+}
+.consult-btn {
+  background-color: #007BFF;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.consult-btn:hover {
+  background-color: #006ae6;
+}
+
+/* Eligibility Header */
+.eligibility-header {
+  background: #ffffff;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.eligibility-header h1 {
+  font-size: 2.2rem;
+  color: #333;
+  margin: 0;
+}
+.tagline {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  color: #007BFF;
+}
+
+/* Eligibility Section & Content */
+.eligibility-section {
+  padding: 4rem 2rem;
+  min-height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f7faff;
+}
+.eligibility-content {
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  background: linear-gradient(135deg, #ffffff, #f0f8ff);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.eligibility-question {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+.error-message {
+  color: #e53935;
+  margin-bottom: 1rem;
+}
+.eligibility-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.eligibility-btn {
+  padding: 0.8rem 1.6rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s;
+  min-width: 100px;
+}
+.eligibility-btn.yes {
+  background-color: #28a745;
+  color: #fff;
+  border: none;
+}
+.eligibility-btn.yes:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+}
+.eligibility-btn.no {
+  background-color: transparent;
+  color: #28a745;
+  border: 2px solid #28a745;
+}
+.eligibility-btn.no:hover {
+  background-color: #e8f5e9;
+  transform: scale(1.05);
+}
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+.fade-out {
+  animation: fadeOut 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Footer */
+.footer {
+  background-color: #ffffff;
+  padding: 2rem;
+  border-top: 1px solid #ddd;
+}
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  text-align: center;
+}
+.footer-section {
+  flex: 1;
+  margin: 1rem;
+}
+.footer-section .contact-item,
+.footer-section .opening-hours {
+  margin: 0.5rem 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+.company-name {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #007BFF;
+  margin-bottom: 1rem;
+}
+.footer-nav a {
+  margin: 0 0.5rem;
+  color: #555;
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+.footer-nav a:hover {
+  color: #007BFF;
+}

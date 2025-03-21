@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+// Import your CSS (containing both header/footer and signup form styles)
 import "./CreateAccountPage.css";
 
 function CreateAccountPage() {
@@ -29,41 +30,78 @@ function CreateAccountPage() {
   };
 
   return (
-    <div className="eligibility-section-create">
-      <div className="eligibility-content-create fade-in">
-        <h1>Create Your Account</h1>
-        <p className="eligibility-question-create">
-          Fill in your details to create your account.
-        </p>
+    <div className="page-container">
+      {/* --- HEADER --- */}
+      <header className="navbar">
+        <div className="logo">Green Clinic</div>
+        <nav className="nav-links">
+          <a href="/">Home</a>
+          <a href="#services">Services</a>
+          <a href="#about">About Us</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button className="consult-btn">Book Consultation</button>
+      </header>
 
-        <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            placeholder="Full Name"
-            required
-            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-          />
-          <input
-            type="email"
-            placeholder="Email"
-            required
-            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            required
-            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-          />
-          <button className="eligibility-btn yes-create" type="submit">
-            Create Account
-          </button>
-        </form>
-
-        <Link className="eligibility-btn home-create" to="/">
-          Go Back Home
-        </Link>
+      {/* --- SIGN-UP SECTION --- */}
+      <div className="signup-page">
+        <div className="signup-card">
+          <h1>Sign Up</h1>
+          <form onSubmit={handleSubmit}>
+            <input
+              type="text"
+              placeholder="Full Name"
+              required
+              value={formData.name}
+              onChange={(e) =>
+                setFormData({ ...formData, name: e.target.value })
+              }
+            />
+            <input
+              type="email"
+              placeholder="Email Address"
+              required
+              value={formData.email}
+              onChange={(e) =>
+                setFormData({ ...formData, email: e.target.value })
+              }
+            />
+            <input
+              type="password"
+              placeholder="Password"
+              required
+              value={formData.password}
+              onChange={(e) =>
+                setFormData({ ...formData, password: e.target.value })
+              }
+            />
+            <button type="submit" className="signup-btn">
+              Sign Up
+            </button>
+          </form>
+          <p className="tos-text">
+            By signing up, you agree to the{" "}
+            <a href="/terms">Terms of Service</a> and{" "}
+            <a href="/privacy">Privacy Policy</a>.
+          </p>
+        </div>
       </div>
+
+      {/* --- FOOTER --- */}
+      <footer className="footer">
+        <div className="footer-container">
+          <div className="footer-links">
+            <a href="/">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#terms">Terms</a>
+            <a href="#privacy">Privacy Policy</a>
+          </div>
+          <div className="footer-bottom">
+            &copy; {new Date().getFullYear()} Green Clinic. All rights reserved.
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

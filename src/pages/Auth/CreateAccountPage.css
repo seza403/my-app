@@ -1,120 +1,195 @@
-/* CreateAccountPage.css */
+/* -------------------------------
+   ROOT VARIABLES & GLOBAL RESET
+------------------------------- */
+:root {
+  --primary-color: #0c3c5e;
+  --accent-color: #4caf50;
+  --blue-bg: #2962ff; /* Blue background for the sign-up area */
+  --light-color: #ffffff;
+  --text-color: #333;
+}
 
-/* 
-   Make sure you override any global body background if you want a full aqua page:
-*/
-body, html {
-    margin: 0;
-    padding: 0;
-    background: #e0f7fa;
-    height: 100%;
-  }
-  
-  /* Outer container: fills the viewport & centers content */
-  .eligibility-section-create {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #e0f7fa;
-    padding: 0 1rem; /* optional horizontal padding */
-  }
-  
-  /* Inner card */
-  .eligibility-content-create {
-    max-width: 600px;
-    width: 100%;
-    background: linear-gradient(135deg, #ffffff, #f0f4f8);
-    padding: 2.5rem;
-    border-radius: 16px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  
-    /* Center text items inside the card */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  
-  /* Title spacing */
-  .eligibility-content-create h1 {
-    margin-top: 0;
-  }
-  
-  /* Sub-heading text */
-  .eligibility-question-create {
-    font-size: 1.2rem;
-    color: #555;
-    margin-bottom: 1.5rem;
-    line-height: 1.5;
-  }
-  
-  .eligibility-content-create form {
-    width: 100%;
-    max-width: 500px;  /* narrower form for symmetrical space */
-    margin: 0 auto;
-  }
-  
-  /* Inputs */
-  .eligibility-content-create input {
-    width: 100%;
-    margin-bottom: 1rem;
-    padding: 0.8rem;
-    border-radius: 8px;
-    border: 1px solid #ddd;
-    font-size: 1rem;
-  }
-  
-  /* Buttons */
-  .eligibility-btn {
-    padding: 0.8rem 1.6rem;
-    border-radius: 50px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.3s, transform 0.3s;
-  }
-  
-  /* Green "Create Account" button */
-  .eligibility-btn.yes-create {
-    background-color: #4caf50;
-    color: #fff;
-    border: none;
-    width: 100%;
-    margin-top: 1rem;
-  }
-  .eligibility-btn.yes-create:hover {
-    background-color: #43a047;
-    transform: scale(1.05);
-  }
-  
-  /* Outline "Go Back Home" button */
-  .eligibility-btn.home-create {
-    background-color: transparent;
-    color: #4caf50;
-    border: 2px solid #4caf50;
-    margin-top: 20px;
-    display: inline-block;
-  }
-  
-  .eligibility-btn.home-create:hover {
-    background-color: #e8f5e9;
-    transform: scale(1.05);
-  }
-  
-  /* Fade-in animation (optional) */
-  .fade-in {
-    animation: fadeIn 0.5s ease-in-out;
-  }
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* The main container that ensures
+   the header is at top, footer at bottom */
+.page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: var(--text-color);
+}
+
+/* -------------------------------
+   HEADER (NAVBAR)
+------------------------------- */
+.navbar {
+  background-color: var(--light-color);
+  padding: 1rem 4rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--primary-color);
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--accent-color);
+}
+
+.consult-btn {
+  background-color: var(--accent-color);
+  color: var(--light-color);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.consult-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+}
+
+/* -------------------------------
+   SIGN-UP SECTION
+------------------------------- */
+.signup-page {
+  flex: 1; /* fills remaining vertical space */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--blue-bg);
+  padding: 2rem;
+}
+
+.signup-card {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.signup-card h1 {
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  color: #333;
+}
+
+/* Form fields */
+.signup-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.signup-card form input {
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+}
+
+/* Sign Up button */
+.signup-card form .signup-btn {
+  background-color: var(--accent-color);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.8rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-top: 0.5rem;
+}
+
+.signup-card form .signup-btn:hover {
+  background-color: #43a047;
+}
+
+/* Terms text */
+.tos-text {
+  font-size: 0.9rem;
+  color: #777;
+  margin-top: 1rem;
+  line-height: 1.4;
+}
+
+.tos-text a {
+  color: var(--blue-bg);
+  text-decoration: none;
+}
+
+.tos-text a:hover {
+  text-decoration: underline;
+}
+
+/* -------------------------------
+   FOOTER
+------------------------------- */
+.footer {
+  background-color: #f9f9f9;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+  color: #666;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  font-size: 0.9rem;
+  color: #999;
+  margin-top: 0.5rem;
+}

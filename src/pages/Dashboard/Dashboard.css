@@ -1,121 +1,176 @@
-/* --- Full Page Dashboard Layout --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+:root {
+  --primary-color: #0c3c5e;
+  --secondary-color: #125d98;
+  --accent-color: #4CAF50; /* Soothing green accent for a medical feel */
+  --background-color: #f4f4f9;
+  --text-color: #333;
+  --light-color: #ffffff;
+  --dark-color: #000000;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* Dashboard Container */
 .dashboard-container {
-    display: flex;
-    height: 100vh;
-    background: linear-gradient(135deg, #e8f4fc, #ffffff);
-    font-family: "Montserrat", sans-serif;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.dashboard-sidebar {
+  width: 280px;
+  background-color: var(--secondary-color);
+  padding: 20px;
+  box-shadow: 2px 0px 10px rgba(0, 0, 0, 0.1);
+  color: var(--light-color);
+}
+
+.sidebar-header {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--light-color);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-nav button {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  padding: 12px;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.3s, color 0.3s;
+  color: var(--light-color);
+  border-radius: 6px;
+}
+
+.sidebar-nav button:hover,
+.sidebar-nav button.active {
+  background-color: var(--accent-color);
+  color: var(--light-color);
+}
+
+.sidebar-nav .icon {
+  margin-right: 10px;
+}
+
+/* Main Dashboard */
+.dashboard-main {
+  flex-grow: 1;
+  padding: 30px;
+  background-color: var(--light-color);
+}
+
+/* Header */
+.dashboard-header h1 {
+  font-size: 2rem;
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--primary-color);
+}
+
+/* Medical Profile Form */
+.medical-profile-form {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 8px;
+  max-width: 750px;
+  margin: 0 auto;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.medical-profile-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-color);
+}
+
+.medical-profile-form input,
+.medical-profile-form select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--background-color);
+  border-radius: 6px;
+  font-size: 1rem;
+  margin-bottom: 15px;
+  transition: border-color 0.3s;
+  background: var(--background-color);
+}
+
+.medical-profile-form input:focus,
+.medical-profile-form select:focus {
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+/* Save Button */
+.save-btn {
+  background-color: var(--accent-color);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  width: 100%;
+}
+
+.save-btn:hover {
+  background-color: #45a049;
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dashboard-container {
+    flex-direction: column;
   }
-  
-  /* --- Sidebar --- */
+
   .dashboard-sidebar {
-    width: 280px; /* Bigger sidebar */
-    background: linear-gradient(135deg, #0c3c5e, #125d98);
-    color: white;
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .dashboard-sidebar h2 {
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin-bottom: 1.5rem;
-    color: #ffca28;
-  }
-  
-  /* Sidebar Buttons */
-  .dashboard-sidebar nav {
     width: 100%;
+    padding: 10px;
+    text-align: center;
   }
-  
-  .dashboard-sidebar button {
-    display: block;
-    width: 100%;
-    padding: 1rem;
-    background: rgba(255, 255, 255, 0.15);
-    font-size: 1.1rem;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    margin-bottom: 10px;
-    transition: background 0.3s ease-in-out, transform 0.2s;
-    font-weight: 600;
+
+  .sidebar-nav {
+    flex-direction: row;
+    justify-content: space-around;
   }
-  
-  .dashboard-sidebar button:hover {
-    background: rgba(255, 255, 255, 0.3);
-    transform: scale(1.05);
+
+  .sidebar-nav button {
+    width: auto;
   }
-  
-  .dashboard-sidebar button.active {
-    background: #ffca28;
-    color: #0c3c5e;
-  }
-  
-  /* --- Main Content --- */
+
   .dashboard-main {
-    flex: 1;
-    padding: 4rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background: white;
-    box-shadow: -3px 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
   }
-  
-  /* Page Title */
-  .dashboard-main h1 {
-    font-size: 2.6rem;
-    margin-bottom: 1.5rem;
-    color: #0c3c5e;
-    text-transform: capitalize;
+
+  .medical-profile-form {
+    width: 100%;
   }
-  
-  /* Dynamic Content Box */
-  .dashboard-content {
-    background: #f9f9f9;
-    padding: 3rem;
-    border-radius: 15px;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
-    font-size: 1.3rem;
-    color: #333;
-    animation: fadeIn 0.5s ease-in-out;
-  }
-  
-  /* --- Animation Effects --- */
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  /* --- Responsive Design --- */
-  @media (max-width: 900px) {
-    .dashboard-container {
-      flex-direction: column;
-    }
-  
-    .dashboard-sidebar {
-      width: 100%;
-      padding: 1.5rem;
-      text-align: center;
-    }
-  
-    .dashboard-sidebar button {
-      width: 100%;
-      text-align: center;
-    }
-  
-    .dashboard-main {
-      padding: 2rem;
-      text-align: center;
-    }
-  }
-  
+}

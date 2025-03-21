@@ -27,39 +27,66 @@ function LoginPage() {
   };
 
   return (
-    <div className="login-section">
-      <div className="login-content fade-in">
-        <h1>Welcome Back</h1>
-        <p className="login-subtitle">
-          Enter your credentials to access your account.
-        </p>
+    <div className="page-container">
+      {/* --- HEADER (Optional) --- */}
+      <header className="navbar">
+        <div className="logo">Green Clinic</div>
+        <nav className="nav-links">
+          <a href="/">Home</a>
+          <a href="#services">Services</a>
+          <a href="#about">About Us</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button className="consult-btn">Book Consultation</button>
+      </header>
 
-        <form onSubmit={handleSubmit}>
-          <input
-            type="email"
-            placeholder="Email"
-            required
-            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            required
-            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-          />
-          <button className="login-btn login-submit" type="submit">
-            Login
-          </button>
-        </form>
+      {/* --- LOGIN SECTION --- */}
+      <div className="login-page">
+        <div className="login-card fade-in">
+          <h1>Login</h1>
+          <form onSubmit={handleSubmit}>
+            <input
+              type="email"
+              placeholder="Email"
+              required
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            />
+            <input
+              type="password"
+              placeholder="Password"
+              required
+              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+            />
+            <button type="submit" className="login-btn">
+              Login
+            </button>
+          </form>
 
-        <p className="register-link">
-          Don't have an account? <Link to="/create-account">Sign Up</Link>
-        </p>
+          <p className="register-link">
+            Don't have an account? <Link to="/create-account">Sign Up</Link>
+          </p>
 
-        <Link className="login-btn login-home" to="/">
-          Go Back Home
-        </Link>
+          <Link className="back-home-btn" to="/">
+            Go Back Home
+          </Link>
+        </div>
       </div>
+
+      {/* --- FOOTER (Optional) --- */}
+      <footer className="footer">
+        <div className="footer-container">
+          <div className="footer-links">
+            <a href="/">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#terms">Terms</a>
+            <a href="#privacy">Privacy Policy</a>
+          </div>
+          <div className="footer-bottom">
+            &copy; {new Date().getFullYear()} Green Clinic. All rights reserved.
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

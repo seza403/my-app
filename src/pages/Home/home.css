@@ -1,10 +1,9 @@
-/* Home.css */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
 
 :root {
   --primary-color: #0c3c5e;
   --secondary-color: #125d98;
-  --accent-color: #ffca28;
+  --accent-color: #4CAF50; /* Soothing green accent for a medical feel */
   --background-color: #f4f4f9;
   --text-color: #333;
   --light-color: #ffffff;
@@ -87,7 +86,7 @@ body {
 
 .consult-btn {
   background-color: var(--accent-color);
-  color: var(--dark-color);
+  color: var(--light-color);
   padding: 10px 20px;
   border-radius: 30px;
   font-weight: 600;
@@ -98,7 +97,7 @@ body {
 
 .consult-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 4px 10px rgba(255, 202, 40, 0.3);
+  box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
 }
 
 /* Hero Section */
@@ -117,7 +116,7 @@ body {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.4);
   z-index: 1;
 }
 
@@ -143,7 +142,7 @@ body {
 
 .hero-cta {
   background-color: var(--accent-color);
-  color: var(--dark-color);
+  color: var(--light-color);
   border: none;
   border-radius: 50px;
   padding: 0.9rem 1.8rem;
@@ -154,15 +153,14 @@ body {
 }
 
 .hero-cta:hover {
-  background-color: #ffe082;
+  background-color: #66bb6a; /* A lighter green variant */
   transform: translateY(-3px);
 }
 
 /* Footer */
-/* Footer */
 .footer {
-  background-color: #f1f1f1; /* Pure white */
-  color: #999999; /* Light gray text */
+  background-color: var(--light-color);
+  color: #777;
   text-align: center;
   padding: 2rem 0;
   font-family: 'Montserrat', sans-serif;
@@ -188,7 +186,7 @@ body {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: #d4d4d4; /* Light gray */
+  background-color: #d4d4d4;
   color: #3d3d3d;
   font-size: 1.5rem;
   transition: background-color 0.3s, color 0.3s, transform 0.2s;

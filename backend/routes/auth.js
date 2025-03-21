@@ -4,6 +4,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const auth = require('../middleware/auth'); // Import middleware
+const { updateMedicalProfile } = require("../controllers/userController"); // Import controller function
 
 // ✅ REGISTER USER (POST /api/auth)
 router.post('/', async (req, res) => {
@@ -73,5 +74,9 @@ router.get('/me', auth, async (req, res) => {
     res.status(500).json({ msg: 'Server error' });
   }
 });
+
+router.put("/medical-profile", auth, updateMedicalProfile);
+
+
 
 module.exports = router;

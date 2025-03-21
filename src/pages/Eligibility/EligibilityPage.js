@@ -44,32 +44,29 @@ function EligibilityPage() {
       setError("You must answer 'Yes' to proceed.");
     }
   };
-  
-  
-  
-  
 
   return (
     <div className="home-container">
       {/* --- Navigation Bar --- */}
       <header className="navbar">
-        <div className="logo">Placeholder</div>
+        <div className="logo">HealthCare Clinic</div>
         <nav className="nav-links">
           <Link to="/">
             <TiHome style={{ marginRight: "6px", verticalAlign: "middle" }} />
             Home
           </Link>
           <a href="#about">About Us</a>
+          <a href="#services">Services</a>
           <a href="#faq">FAQ</a>
-          <a href="#blog">Blog</a>
           <a href="#contact">Contact</a>
         </nav>
         <button className="consult-btn">Book Consultation</button>
       </header>
 
-      {/* --- White Header Box with Title --- */}
+      {/* --- Header Section with Title & Tagline --- */}
       <div className="eligibility-header">
-        <h1>Am I eligible?</h1>
+        <h1>Am I Eligible?</h1>
+        <p className="tagline">Your Health, Our Priority</p>
       </div>
 
       {/* --- Main Eligibility Section --- */}
@@ -97,7 +94,7 @@ function EligibilityPage() {
               <FaPhone /> +61 000 000 000
             </div>
             <div className="contact-item">
-              <MdEmail /> info@placeholder.com.au
+              <MdEmail /> info@healthcareclinic.com.au
             </div>
             <div className="contact-item">
               <FaLocationDot /> Melbourne, Australia
@@ -105,7 +102,7 @@ function EligibilityPage() {
           </div>
           {/* Company Branding */}
           <div className="footer-section">
-            <div className="company-name">Placeholder Name</div>
+            <div className="company-name">HealthCare Clinic</div>
             <div className="footer-nav">
               <a href="https://facebook.com">
                 <FaFacebook />
