@@ -1,83 +1,71 @@
-# README - Medical Consult Alp
+# Clinic Patient Portal
 
-## Overview
+A full-stack web app for a medical clinic. Visitors can check their eligibility for a consultation, create an account, sign in, and view a protected dashboard with their medical profile.
 
-This project is a full-stack web application designed for a clinic, with an aesthetic UI and responsive navigation. Some front-end features include:
+## Features
 
+- **Eligibility check** that guides new patients through a short questionnaire before sign-up
+- **Account creation and login** with hashed passwords (bcrypt) and JWT-based sessions
+- **Protected dashboard** behind a private route, only reachable with a valid token
+- **Responsive UI** with a sticky navbar, hero section and footer, styled with SCSS
 
-### 🌟 Modern Navbar
+## Tech stack
 
-Sticky navigation bar with a sleek aesthetic.
+| Layer | Tools |
+|---|---|
+| Front end | React 19, React Router, Axios, SCSS |
+| Back end | Node.js, Express |
+| Database | MongoDB with Mongoose |
+| Auth | JSON Web Tokens, bcrypt.js |
 
-Fully responsive
+## Project structure
 
-Hover animations for smooth interactions
+```
+├── src/                # React front end
+│   ├── pages/          # Home, Eligibility, Auth, Dashboard
+│   ├── scss/           # Styles
+│   └── PrivateRoute.js # Guards authenticated routes
+└── backend/            # Express API
+    ├── routes/         # /api/auth
+    ├── controllers/
+    ├── middleware/
+    ├── models/         # Mongoose User model
+    └── server.js
+```
 
-Call-to-action button (Book Consultation) for user bookings.
+## Getting started
 
+**Prerequisites:** Node.js 18+ and a MongoDB database (local or Atlas).
 
-### 🏆 Hero Section
+1. Clone the repo and install the front-end dependencies:
 
-Full-width background image with a dark overlay.
+   ```bash
+   git clone https://github.com/seza403/clinic-patient-portal.git
+   cd clinic-patient-portal
+   npm install
+   ```
 
-Bold heading & subtext for clear messaging.
+2. Install the back-end dependencies and create `backend/.env`:
 
-CTA button guiding users to the eligibility page.
+   ```bash
+   cd backend
+   npm install
+   ```
 
+   ```
+   MONGO_URI=your-mongodb-connection-string
+   JWT_SECRET=your-secret
+   PORT=5000
+   ```
 
-### ⚡ Footer
+3. Start the API (from `backend/`) and the front end (from the project root):
 
-Centered social media icons with smooth hover effects.
+   ```bash
+   npm start
+   ```
 
-Navigation links for quick access.
+The front end runs on http://localhost:3000 and the API on http://localhost:5000.
 
-Contact information (Email, Phone, Location, and Opening Hours).
+## Author
 
-Responsive design, looks great on mobile and desktop.
-
-
-## Backend Technologies & Features 🖥️
-
-This project includes a fully functional backend built to handle user authentication, data storage, and API management.
-
-
-### 🛠 Technologies Used in Backend
-
-React.js - Javascript view-creation and management library
-
-Node.js - JavaScript runtime for backend processing.
-
-Express.js - Lightweight framework for handling API requests and routes.
-
-MongoDB - NoSQL database for storing user data.
-
-Mongoose - ORM for MongoDB, simplifying schema definitions.
-
-JWT (JSON Web Tokens) - Secure authentication method.
-
-Bcrypt.js - Password hashing for security.
-
-Cors Middleware - Allows secure cross-origin requests.
-
-
-### 🔗 Backend Features
-
-User Authentication (Sign-up, Login, JWT-based sessions).
-
-REST API Endpoints for data retrieval & updates.
-
-Secure API with CORS protection & access controls.
-
-Optimised MongoDB queries for fast data retrieval.
-
-Logging & Error Handling with Winston Logger.
-
-
-## File Structure
-
-![alt text](struct.png)
-
-
-## Contributors
-
-👤 Abdurrahiym Bugday - Developer & Designer
+Mikail Bugday · [LinkedIn](https://www.linkedin.com/in/mikail-bugday-690657280/)
